@@ -23,6 +23,7 @@ router.get('/', async (req, res, next) => {
       domains: NEWS_DOMAINS,
       from,
       sortBy: 'publishedAt',
+      searchIn: 'title,description,content',
       language: 'en',
       pageSize: '100',
       apiKey,
