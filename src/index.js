@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const layoffsRouter = require('./routes/layoffs');
+const newsRouter = require('./routes/news');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -35,6 +36,7 @@ app.use(express.json({ limit: '1mb' }));
 // ------------------------------------------------------------------
 app.get('/health', (_req, res) => res.json({ status: 'ok', ts: new Date().toISOString() }));
 app.use('/api/layoffs', layoffsRouter);
+app.use('/api/news', newsRouter);
 
 // ------------------------------------------------------------------
 // Error handlers
